@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy Birthday Vetri 🎉</title>
+
+<!-- Google Fonts: Playfair Display for emotional display headings, Quicksand for warm rounded body text -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Quicksand:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================= -->
+<!-- PRELOADER -->
+<!-- ============================= -->
+<div id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-ring"></div>
+    <div class="preloader-ring ring2"></div>
+    <p class="preloader-text">Preparing Your Birthday Surprise<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- BACKGROUND LAYERS (persist across whole site) -->
+<!-- ============================= -->
+<div id="bg-stars" aria-hidden="true"></div>
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+<canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+<div id="balloon-layer" aria-hidden="true"></div>
+
+<!-- background music -->
+<audio id="bg-music" loop preload="none">
+  <source src="https://actions.google.com/sounds/v1/ambiences/coffee_shop.ogg" type="audio/ogg">
+</audio>
+<audio id="happy-birthday-audio" preload="none"></audio>
+
+<button id="sound-toggle" aria-label="Toggle sound" title="Toggle sound">🔈</button>
+
+<main id="site">
+
+  <!-- ============================= -->
+  <!-- STEP 1 — GIFT BOX -->
+  <!-- ============================= -->
+  <section id="step-gift" class="step active-step">
+    <div class="twinkle-field" aria-hidden="true"></div>
+    <h2 class="eyebrow">a little something for you</h2>
+    <div class="gift-wrap">
+      <div id="gift-box" class="gift-box" role="button" tabindex="0" aria-label="Tap to open your gift">
+        <div class="gift-glow"></div>
+        <div class="gift-lid"></div>
+        <div class="gift-base"></div>
+        <div class="gift-ribbon-v"></div>
+        <div class="gift-ribbon-h"></div>
+        <div class="gift-bow">🎀</div>
+      </div>
+    </div>
+    <button id="tap-gift-btn" class="glass-btn glow-btn">Tap the Gift 🎁</button>
+
+    <div id="birthday-reveal" class="birthday-reveal hidden">
+      <div class="reveal-emoji">🎉🎂</div>
+      <h1 class="reveal-title">
+        <span>Happyyyy</span> <span>Birthdayyyyy</span> <span class="name-pop">Vetriiiiiii</span>
+      </h1>
+      <p class="reveal-sub">🥳 🎈 🎉 🎊 ✨</p>
+    </div>
+  </section>
+
+  <!-- ============================= -->
+  <!-- STEP 2 — FRIENDSHIP LETTER -->
+  <!-- ============================= -->
+  <section id="step-letter" class="step">
+    <h2 class="section-title">A Letter, From The Heart <span class="heart-flutter">💌</span></h2>
+    <button id="open-letter-btn" class="glass-btn glow-btn">💌 Click Here</button>
+
+    <div id="envelope-scene" class="envelope-scene hidden">
+      <div class="envelope">
+        <div class="envelope-back"></div>
+        <div class="letter-paper" id="letter-paper">
+          <div class="letter-content" id="letter-content">
+            <!-- paragraphs injected/animated via JS for stagger effect, content lives here for no-js fallback -->
+            <p>Dear Vetri,</p>
+            <p>You are the one who makes me feel that not all male friendships are dangerous.</p>
+            <p>Thank you for being that unexpected friend who made life a little brighter.</p>
+            <p>I truly want to see you become one of the most successful people in your life.</p>
+            <p>Whatever bad times you go through,<br>always remember...</p>
+            <p class="emphasis">I am here for you.<br>At any time.<br>At any cost.</p>
+            <p>Unexpected friendships are always special.</p>
+            <p>One true friend is better than a thousand people.</p>
+            <p>So don't ever think you're alone.</p>
+            <p>Once again...</p>
+            <p class="emphasis">Happy Birthday Vetri ❤️</p>
+            <p class="tamil-line">Eppome happy-aa iru daaa...</p>
+            <p class="tamil-line">Romba feel pannatha...</p>
+            <p class="tamil-line">Unakkaga oruthi poranthu iruppa da...</p>
+            <p class="tamil-line">Life-la perusa achieve pannu da...</p>
+            <p class="tamil-line">Past-a pathi athigama yosikkatha da...</p>
+            <p>Your future is waiting for you.</p>
+            <p>Have confidence.<br>Keep smiling.<br>And never stop believing in yourself.</p>
+            <p class="emphasis">Happy Birthday once again my friend.</p>
+          </div>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">V</div>
+      </div>
+    </div>
+    <button class="scroll-next-btn" data-next="step-food">Continue ↓</button>
+  </section>
+
+  <!-- ============================= -->
+  <!-- STEP 3 — FAVORITE FOOD -->
+  <!-- ============================= -->
+  <section id="step-food" class="step">
+    <h2 class="section-title">🍛 Your Favorite Food</h2>
+    <div class="glass-card food-card">
+      <div class="food-img-wrap floaty">
+        <img src="assets/vegetable-pulav.png"
+             alt="Delicious Vegetable Pulao" class="food-img" loading="lazy">
+        <div class="food-shine"></div>
+      </div>
+      <p class="food-caption">Every birthday deserves your favorite Pulav 😋🍛</p>
+      <p class="food-caption sub">Hope today you get unlimited Pulav and unlimited happiness!</p>
+    </div>
+    <button class="scroll-next-btn" data-next="step-song">Continue ↓</button>
+  </section>
+
+  <!-- ============================= -->
+  <!-- STEP 4 — FAVORITE SONG -->
+  <!-- ============================= -->
+  <section id="step-song" class="step">
+    <div class="notes-field" aria-hidden="true"></div>
+    <h2 class="section-title">🎵 Your Favorite Song</h2>
+    <div class="glass-card music-card">
+      <div class="vinyl-spin">🎶</div>
+      <h3 class="song-name">Guruvayoorappa</h3>
+      <a class="glass-btn glow-btn play-song-btn"
+         href="https://www.youtube.com/results?search_query=Guruvayoorappa+official"
+         target="_blank" rel="noopener noreferrer">▶ Play Guruvayoorappa</a>
+      <p class="song-note">Opens the official video on YouTube in a new tab</p>
+    </div>
+    <button class="scroll-next-btn" data-next="step-cake">Continue ↓</button>
+  </section>
+
+  <!-- ============================= -->
+  <!-- STEP 5 — BIRTHDAY CAKE -->
+  <!-- ============================= -->
+  <section id="step-cake" class="step">
+    <h2 class="section-title">Make A Wish</h2>
+    <div class="cake-scene">
+      <div class="cake">
+        <div class="candle">
+          <div class="flame" id="flame">
+            <div class="flame-inner"></div>
+          </div>
+          <div class="wick"></div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-drip"></div>
+        <div class="cake-middle"></div>
+        <div class="cake-bottom"></div>
+        <div class="cake-plate"></div>
+      </div>
+      <div id="smoke-layer" aria-hidden="true"></div>
+    </div>
+    <p class="cake-instruction">🕯️ Blow the candle!</p>
+    <button id="mic-btn" class="glass-btn glow-btn">🎤 Blow Into Mic</button>
+    <button id="tap-blow-btn" class="glass-btn glow-btn hidden">Tap to Blow Candle</button>
+
+    <div id="cake-celebration" class="cake-celebration hidden">
+      <h1 class="cake-celebration-title">🎉 HAPPY BIRTHDAY VETRIIII 🎉</h1>
+    </div>
+    <button class="scroll-next-btn" data-next="step-final">Continue ↓</button>
+  </section>
+
+  <!-- ============================= -->
+  <!-- STEP 6 — FINAL SURPRISE -->
+  <!-- ============================= -->
+  <section id="step-final" class="step">
+    <div class="deep-stars" aria-hidden="true"></div>
+    <div class="floating-hearts-field" aria-hidden="true"></div>
+
+    <div class="big-heart">
+      <svg viewBox="0 0 200 180" class="heart-svg">
+        <defs>
+          <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffd66b"/>
+            <stop offset="50%" stop-color="#c084fc"/>
+            <stop offset="100%" stop-color="#7c3aed"/>
+          </linearGradient>
+        </defs>
+        <path d="M100,170 C40,120 0,85 0,50 C0,20 25,0 50,0 C70,0 90,12 100,35 C110,12 130,0 150,0 C175,0 200,20 200,50 C200,85 160,120 100,170 Z" fill="url(#heartGrad)"/>
+      </svg>
+      <div class="heart-inner-text">
+        <span>❤️</span>
+        <span class="hbd-word">Happy Birthday</span>
+        <span class="hbd-name">Vetri</span>
+        <span>❤️</span>
+      </div>
+    </div>
+
+    <p class="final-message">
+      May your life be filled with happiness,<br>
+      success,<br>
+      good health,<br>
+      endless smiles,<br>
+      and beautiful memories.<br><br>
+      Never stop dreaming.<br>
+      Keep shining.<br>
+      You deserve the best.
+    </p>
+
+    <div class="ending-block">
+      <p class="ending-title">✨ Thank You For Opening This Surprise ✨</p>
+      <p class="ending-sub">Made with ❤️<br>For Vetri</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
